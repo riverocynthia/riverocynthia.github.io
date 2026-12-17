@@ -1044,30 +1044,63 @@
   .hero-code { display: none; }
 }
 
-/* Mate flotante: acompaña el scroll abajo a la izquierda y se oculta al llegar al pie */
+/* Mate flotante: acompaña el scroll, abajo a la izquierda, con mini título.
+   La tarjeta tiene forma de corazón y toma los colores del tema (superficie con borde y sombra).
+   Al llegar al pie un script lo mueve (transform) hasta el lugar del mate del pie; --mate-p va de 0 a 1 y
+   desvanece el corazón y el título y colapsa el relleno, así en el pie queda solo el dibujo, sin márgenes que pisen. */
 .mate-float {
   position: fixed;
   left: var(--space-12);
   bottom: var(--space-12);
+  transform-origin: 0 0;
   z-index: 80;
-  display: block;
-  width: 92px;
-  padding: var(--space-2) var(--space-2) var(--space-1);
-  background: var(--color-surface);
-  border: var(--stroke-thin) solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(150px - 74px * var(--mate-p));
+  padding: calc(28px * (1 - var(--mate-p))) 0 calc(22px * (1 - var(--mate-p)));
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard), visibility var(--duration-base);
+  isolation: isolate;
+  --mate-p: 0;
 }
-.mate-float[data-visible="false"] { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
-.mate-float .mate-scene { width: 100%; }
+.mate-float-heart {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--color-surface);
+  filter: drop-shadow(0 12px 16px rgba(10, 22, 40, 0.18));
+  opacity: calc(1 - var(--mate-p));
+}
+.mate-float-heart path { stroke: var(--color-border-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.mate-float:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
+.mate-float-title {
+  display: block;
+  height: calc(16.8px * (1 - var(--mate-p)));
+  margin-bottom: calc(4px * (1 - var(--mate-p)));
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  opacity: max(0, calc(1 - var(--mate-p) * 2.5));
+}
+.mate-float .mate-scene { width: 76px; position: static; }
+/* El ruido de mate sale en el mismo lugar que el tooltip: arriba del botón, alineado a la izquierda */
 .mate-float .mate-slurp {
-  top: -42px;
+  top: auto;
+  bottom: calc(100% + var(--space-2));
   left: 0;
-  transform: translate(0, 8px);
+  transform: translate(0, 6px);
 }
-.mate-float .mate-slurp.is-on { transform: translate(0, -4px); }
+.mate-float .mate-slurp.is-on { transform: none; }
 .mate-float-tip {
   position: absolute;
   left: 0;
@@ -1088,11 +1121,17 @@
 .mate-float:focus-visible .mate-float-tip { opacity: 1; visibility: visible; }
 /* Mientras suena el sorbo, el globo ocupa ese lugar */
 .mate-float:has(.mate-slurp.is-on) .mate-float-tip { opacity: 0; visibility: hidden; }
-.mate-float:hover { transform: translateY(-2px); }
+/* El mate del pie queda como lugar reservado: ahí se acomoda el flotante */
+.footer-mate-play .mate-scene { visibility: hidden; }
 @media (max-width: 768px) {
-  .mate-float { left: var(--space-4); bottom: var(--space-4); width: 76px; }
+  .mate-float {
+    left: var(--space-4);
+    bottom: var(--space-4);
+    width: calc(120px - 60px * var(--mate-p));
+    padding: calc(22px * (1 - var(--mate-p))) 0 calc(18px * (1 - var(--mate-p)));
+  }
+  .mate-float .mate-scene { width: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mate-float, .mate-float-tip { transition: none; }
-  .mate-float:hover { transform: none; }
+  .mate-float-tip { transition: none; }
 }

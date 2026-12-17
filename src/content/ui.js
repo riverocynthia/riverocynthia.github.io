@@ -14,6 +14,7 @@ export const ui = {
     footerThemeToLight: 'Prendé las luces (modo claro)',
     mate: {
       title: '¿Un matecito?',
+      floatTitle: '¿Matecito?',
       lead: 'Cebá uno, tomalo tranqui, si querés charlar me podés invitar uno de verdad.',
       pour: 'Cebar',
       sip: 'Tomar un sorbo',
@@ -40,6 +41,7 @@ export const ui = {
     footerThemeToLight: 'Turn on the lights (light mode)',
     mate: {
       title: 'A little mate?',
+      floatTitle: 'Mate?',
       lead: 'Pour one, take it easy, and if you feel like chatting, you can invite me for a real one.',
       pour: 'Pour',
       sip: 'Take a sip',

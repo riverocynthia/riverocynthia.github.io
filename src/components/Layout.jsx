@@ -277,33 +277,76 @@ function MateCorner({ t, mate }) {
   )
 }
 
-/* Mate flotante: acompaña el scroll en un botón real (ceba si está vacío, toma un sorbo si tiene agua).
-   Al llegar al pie se oculta, porque ahí aparece el mate grande con sus botones. El estado anuncia
-   por el role="status" del pie, así que el botón solo cambia su nombre accesible. */
+/* Mate flotante: acompaña el scroll con un mini título. Cuando el pie entra en pantalla se desplaza y se achica/agranda
+   hasta acomodarse en el lugar del mate del pie (movimiento atado al scroll, sin saltos). El estado se anuncia por el
+   role="status" del pie, así que el botón solo cambia su nombre accesible. */
 function FloatingMate({ t, mate }) {
   const m = t.mate
   const { level, slurp, pour, sip } = mate
-  const [atFooter, setAtFooter] = useState(false)
+  const ref = useRef(null)
 
   useEffect(() => {
+    const el = ref.current
     const footer = document.querySelector('footer.footer')
-    if (!footer || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting))
-    io.observe(footer)
-    return () => io.disconnect()
+    if (!el || !footer) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let dx = 0
+    let dy = 0
+    let s = 1
+    let raf = 0
+
+    const update = () => {
+      raf = 0
+      const scene = el.querySelector('.mate-scene')
+      const slot = footer.querySelector('.footer-mate-play .mate-scene')
+      if (!scene || !slot) return
+      const fr = footer.getBoundingClientRect()
+      let p = Math.min(1, Math.max(0, (window.innerHeight - fr.top) / (fr.height * 0.9)))
+      if (reduce) p = p >= 0.5 ? 1 : 0
+      const e = p * p * (3 - 2 * p)
+      /* Primero el progreso (colapsa tarjeta y título) y recién después se mide, así el cálculo ve el tamaño final. */
+      el.style.setProperty('--mate-p', e.toFixed(3))
+
+      const box = el.getBoundingClientRect()
+      const sc = scene.getBoundingClientRect()
+      const tg = slot.getBoundingClientRect()
+      /* distancia del mate a la esquina de la tarjeta, sin escala (incluye relleno y mini título) */
+      const padL = (sc.left - box.left) / s
+      const padT = (sc.top - box.top) / s
+      const restLeft = box.left - dx
+      const restTop = box.top - dy
+      const restW = sc.width / s
+      const sNew = (restW + (tg.width - restW) * e) / restW
+      const sceneL = restLeft + padL + (tg.left - (restLeft + padL)) * e
+      const sceneT = restTop + padT + (tg.top - (restTop + padT)) * e
+      dx = sceneL - restLeft - padL * sNew
+      dy = sceneT - restTop - padT * sNew
+      s = sNew
+      el.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    document.fonts?.ready.then(schedule)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
   }, [])
 
   const label = level > 0 ? m.sip : m.pour
 
   return (
-    <button
-      type="button"
-      className="mate-float"
-      data-visible={!atFooter}
-      onClick={level > 0 ? sip : pour}
-      aria-label={label}
-      tabIndex={atFooter ? -1 : 0}
-    >
+    <button ref={ref} type="button" className="mate-float" onClick={level > 0 ? sip : pour} aria-label={label}>
+      <svg className="mate-float-heart" viewBox="0 0 100 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M50 14C54 6 63 0 74 0C89 0 100 10 100 25C100 40 88 60 56 87Q50 92 44 87C12 60 0 40 0 25C0 10 11 0 26 0C37 0 46 6 50 14Z" />
+      </svg>
+      <span className="mate-float-title" aria-hidden="true">{m.floatTitle}</span>
       <MateIllustration level={level} slurp={slurp} slurpText={m.slurp} idSuffix="-float" />
       <span className="mate-float-tip" aria-hidden="true">{label}</span>
     </button>

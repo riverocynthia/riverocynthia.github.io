@@ -32,7 +32,7 @@ export const home = {
       subtitle: 'Diseño con propósito, empatía y atención al detalle.',
       paragraphs: [
         'Mis conocimientos cruzan tres áreas que suelen estar separadas: diseño de producto, accesibilidad y código. Estos me permiten diseñar un flujo, comprobar que funciona para todas las personas y dejarlo listo para que desarrollo lo construya.',
-        'Integro IA generativa, Claude Code y agentes en mi proceso para acelerar la exploración, la validación de datos y la documentación, y guío a mi equipo para alinear los design systems y entregar archivos de Figma completos.',
+        'Integro IA generativa, Claude Code y agentes en mi proceso para acelerar la exploración, la validación de datos y la documentación.',
         'Creo que el buen diseño es invisible: fluye, es inclusivo y hace que las cosas complejas parezcan simples.',
       ],
       stats: [
@@ -194,7 +194,7 @@ export const home = {
       subtitle: 'Design with purpose, empathy, and attention to detail.',
       paragraphs: [
         'My skills cut across three areas that are usually kept apart: product design, accessibility, and code. They let me design a flow, check that it works for everyone, and hand it off ready for development to build.',
-        'I bring generative AI, Claude Code, and agents into my process to speed up exploration, data validation, and documentation, and I guide my team to align design systems and deliver complete Figma files.',
+        'I bring generative AI, Claude Code, and agents into my process to speed up exploration, data validation, and documentation.',
         "I believe good design is invisible: it flows, it's inclusive, and it makes complex things look simple.",
       ],
       stats: [
