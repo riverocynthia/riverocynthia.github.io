@@ -7,13 +7,13 @@ export const home = {
   es: {
     meta: {
       title: 'Cynthia Rivero · Product Designer',
-      description: 'Cynthia Rivero — Diseñadora UX/UI Senior especializada en accesibilidad digital y design systems.',
+      description: 'Cynthia Rivero — Senior Product Designer: UX/UI, design systems, accesibilidad e IA aplicada al diseño.',
     },
     hero: {
-      eyebrow: 'Product Designer · UX/UI · Accesibilidad',
+      eyebrow: 'Senior Product Designer · UX/UI · IA aplicada al diseño',
       line1: 'Diseño interfaces accesibles',
       line2: 'y las llevo hasta el código.',
-      bio: 'Soy Cynthia Rivero. Más de 8 años diseñando productos digitales centrados en las personas. Especializada en WCAG 2.2, design systems y la integración de IA generativa y agentes al proceso de diseño.',
+      bio: 'Soy Cynthia Rivero. Más de 8 años diseñando productos digitales, de plataformas de pagos a design systems. Especializada en WCAG 2.2 y en llevar la IA generativa, Claude Code y los agentes al proceso de diseño.',
       cta: 'Ver mi portfolio',
       scroll: 'pica la pelota para bajar',
       rotator: {
@@ -32,7 +32,7 @@ export const home = {
       subtitle: 'Diseño con propósito, empatía y atención al detalle.',
       paragraphs: [
         'Mis conocimientos cruzan tres áreas que suelen estar separadas: diseño de producto, accesibilidad y código. Estos me permiten diseñar un flujo, comprobar que funciona para todas las personas y dejarlo listo para que desarrollo lo construya.',
-        'Integro IA generativa y agentes en mi proceso para acelerar la exploración, la validación de datos y la documentación.',
+        'Integro IA generativa, Claude Code y agentes en mi proceso para acelerar la exploración, la validación de datos y la documentación, y guío a mi equipo para alinear los design systems y entregar archivos de Figma completos.',
         'Creo que el buen diseño es invisible: fluye, es inclusivo y hace que las cosas complejas parezcan simples.',
       ],
       stats: [
@@ -53,12 +53,15 @@ export const home = {
           period: 'Oct 2021 – Hoy',
           company: 'Gire S.A.',
           items: [
-            'Diseño end-to-end de plataformas de pagos en equipos multidisciplinarios bajo Scrum: relevamiento, user flows, wireframes y prototipos en Figma.',
-            'Creé y mantengo 4 design systems, entre ellos Gire y Rapipago — reduje un 60% el tiempo de diseño de pantallas.',
-            'Conduzco testeos de usabilidad con usuarios y transformo hallazgos en mejoras priorizadas.',
-            'Elevé la accesibilidad de sitios institucionales de 55–65% a 90–100% (WCAG 2.2 AA).',
-            'Integré IA generativa al proceso: migración a Claude Design, acelerando un 30% la exploración de flujos.',
-            'Implementé spec-driven development en Markdown para que agentes de IA generen sitios y documenten mejoras.',
+            'Integro IA generativa al proceso: migré los design systems a Claude Design y aceleré 30% la exploración y validación de flujos.',
+            'Proyecto en curso, IA First (2026): plataforma de gestión de pagos y conciliación hecha con Claude, con arquitectura documentada con agentes y un branch propio para iterar UX/UI.',
+            'Prototipo y maqueto con Claude Code, de Figma al navegador, con especificaciones en Markdown y skills de diseño que respetan el design system.',
+            'Lidero el diseño end-to-end de plataformas de pagos bajo Scrum: métricas, flujos y prototipos en Figma. Presento resultados a la dirección y defiendo decisiones con datos.',
+            'Lead Product Designer del Sistema de cobros presencial (2024 – 2026): de una app de escritorio a una plataforma web accesible.',
+            'Creé y mantengo 4 design systems multimarca en Figma (Gire, Rapipago y otros), con tokens y componentes; reduje 60% el tiempo de diseño.',
+            'Referente del equipo: guío a compañeras para alinear design systems y entregar archivos de Figma completos, con especificaciones para desarrollo.',
+            'Elevé la accesibilidad de sitios institucionales de 55–65% a 90–100% (Lighthouse, Axe DevTools, auditoría WCAG 2.2 AA).',
+            'Conduzco testeos de usabilidad, analizo comportamiento con Microsoft Clarity y convierto los hallazgos en mejoras priorizadas.',
           ],
         },
         {
@@ -68,7 +71,7 @@ export const home = {
           company: 'Contenidos Públicos S.E. — cont.ar',
           items: [
             'Diseñé la interfaz y realicé testeos de usabilidad de la plataforma de streaming Cont.ar.',
-            'Desarrollé el front-end con React y Vue.js, trabajando junto al equipo técnico.',
+            'Desarrollé el front-end con HTML, CSS, React y Vue.js, trabajando junto al equipo técnico.',
             'Adapté piezas gráficas de series, películas y festivales internacionales para redes y el sitio.',
           ],
         },
@@ -136,12 +139,12 @@ export const home = {
       title: 'Habilidades',
       subtitle: 'Disciplinas y tecnologías que domino.',
       groups: [
-        { icon: '🎨', title: 'UX / UI Design', tags: ['User flows', 'Arquitectura de información', 'Wireframes', 'Prototipado', 'Testing de usabilidad', 'UX Writing'] },
+        { icon: '🎨', title: 'UX / UI Design', tags: ['User flows', 'Arquitectura de información', 'Wireframes', 'Prototipado', 'UX research', 'Testing de usabilidad', 'UX Writing'] },
         { icon: '♿', title: 'Accesibilidad Digital', tags: ['WCAG 2.2', 'Axe DevTools', 'Lighthouse', 'Auditoría AA manual', 'Componentes accesibles'] },
-        { icon: '🧩', title: 'Design Systems', tags: ['Tokens', 'Componentes', 'Variantes', 'Auto-layout', 'Documentación', 'Handoff'] },
-        { icon: '🤖', title: 'IA Aplicada al Diseño', tags: ['Claude', 'Claude Design', 'Gemini', 'Copilot', 'Agentes', 'Spec-driven development'] },
+        { icon: '🧩', title: 'Design Systems', tags: ['Arquitectura de tokens multimarca', 'Componentes', 'Variantes', 'Auto-layout', 'Paridad con el código', 'Documentación', 'Handoff'] },
+        { icon: '🤖', title: 'IA Aplicada al Diseño', tags: ['Claude', 'Claude Code', 'Claude Design', 'Gemini', 'Copilot', 'Agentes', 'Skills', 'Spec-driven development'] },
         { icon: '💻', title: 'Front-end', tags: ['HTML5', 'CSS3', 'SASS', 'JavaScript', 'React', 'Vue.js'] },
-        { icon: '🛠️', title: 'Herramientas', tags: ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'VS Code', 'Scrum'] },
+        { icon: '🛠️', title: 'Herramientas', tags: ['Figma', 'Illustrator', 'Photoshop', 'Claude Code', 'Microsoft Clarity', 'VS Code', 'Scrum', 'Metodologías ágiles'] },
       ],
     },
     education: {
@@ -166,13 +169,13 @@ export const home = {
   en: {
     meta: {
       title: 'Cynthia Rivero · Product Designer',
-      description: 'Cynthia Rivero — Senior UX/UI Designer specialized in digital accessibility and design systems.',
+      description: 'Cynthia Rivero — Senior Product Designer: UX/UI, design systems, accessibility and AI applied to design.',
     },
     hero: {
-      eyebrow: 'Product Designer · UX/UI · Accessibility',
+      eyebrow: 'Senior Product Designer · UX/UI · AI applied to design',
       line1: 'I design accessible interfaces',
       line2: 'and take them all the way to code.',
-      bio: "I'm Cynthia Rivero. Over 8 years designing people-centered digital products. Specialized in WCAG 2.2, design systems, and bringing generative AI and agents into the design process.",
+      bio: "I'm Cynthia Rivero. Over 8 years designing digital products, from payment platforms to design systems. Specialized in WCAG 2.2 and in bringing generative AI, Claude Code, and agents into the design process.",
       cta: 'View my portfolio',
       scroll: 'dribble the ball to go down',
       rotator: {
@@ -191,7 +194,7 @@ export const home = {
       subtitle: 'Design with purpose, empathy, and attention to detail.',
       paragraphs: [
         'My skills cut across three areas that are usually kept apart: product design, accessibility, and code. They let me design a flow, check that it works for everyone, and hand it off ready for development to build.',
-        'I bring generative AI and agents into my process to speed up exploration, data validation, and documentation.',
+        'I bring generative AI, Claude Code, and agents into my process to speed up exploration, data validation, and documentation, and I guide my team to align design systems and deliver complete Figma files.',
         "I believe good design is invisible: it flows, it's inclusive, and it makes complex things look simple.",
       ],
       stats: [
@@ -212,12 +215,15 @@ export const home = {
           period: 'Oct 2021 – Present',
           company: 'Gire S.A.',
           items: [
-            'End-to-end design of payment platforms in multidisciplinary teams working in Scrum: discovery, user flows, wireframes, and Figma prototypes.',
-            'I created and maintain 4 design systems, including Gire and Rapipago — cutting screen design time by 60%.',
-            'I run usability tests with users and turn findings into prioritized improvements.',
-            'I raised the accessibility of institutional sites from 55–65% to 90–100% (WCAG 2.2 AA).',
-            'I brought generative AI into the process: migrated to Claude Design, speeding up flow exploration by 30%.',
-            'I implemented spec-driven development in Markdown so AI agents can generate sites and document improvements.',
+            'I bring generative AI into the process: I migrated the design systems to Claude Design and sped up flow exploration and validation by 30%.',
+            'Ongoing project, AI First (2026): payment management and reconciliation platform built with Claude, with architecture documented by agents and a dedicated branch to iterate on UX/UI.',
+            'I prototype and build layouts with Claude Code, from Figma to the browser, with Markdown specifications and design skills that follow the design system.',
+            'I lead end-to-end design of payment platforms in Scrum: metrics, flows, and Figma prototypes. I present results to leadership and back decisions with data.',
+            'Lead Product Designer of the in-person collections system (2024 – 2026): from a desktop app to an accessible web platform.',
+            'I created and maintain 4 multi-brand design systems in Figma (Gire, Rapipago, and others), with tokens and components; I cut design time by 60%.',
+            'Team reference: I guide teammates to align design systems and deliver complete Figma files, with specifications for development.',
+            'I raised the accessibility of institutional sites from 55–65% to 90–100% (Lighthouse, Axe DevTools, WCAG 2.2 AA audit).',
+            'I run usability tests, analyze behavior with Microsoft Clarity, and turn findings into prioritized improvements.',
           ],
         },
         {
@@ -227,7 +233,7 @@ export const home = {
           company: 'Contenidos Públicos S.E. — cont.ar',
           items: [
             'I designed the interface and ran usability tests for the Cont.ar streaming platform.',
-            'I built the front end with React and Vue.js, working alongside the tech team.',
+            'I built the front end with HTML, CSS, React, and Vue.js, working alongside the tech team.',
             'I adapted graphic pieces for series, films, and international festivals for social media and the site.',
           ],
         },
@@ -295,12 +301,12 @@ export const home = {
       title: 'Skills',
       subtitle: 'Disciplines and technologies I work with.',
       groups: [
-        { icon: '🎨', title: 'UX / UI Design', tags: ['User flows', 'Information architecture', 'Wireframes', 'Prototyping', 'Usability testing', 'UX Writing'] },
+        { icon: '🎨', title: 'UX / UI Design', tags: ['User flows', 'Information architecture', 'Wireframes', 'Prototyping', 'UX research', 'Usability testing', 'UX Writing'] },
         { icon: '♿', title: 'Digital Accessibility', tags: ['WCAG 2.2', 'Axe DevTools', 'Lighthouse', 'Manual AA audits', 'Accessible components'] },
-        { icon: '🧩', title: 'Design Systems', tags: ['Tokens', 'Components', 'Variants', 'Auto layout', 'Documentation', 'Handoff'] },
-        { icon: '🤖', title: 'AI Applied to Design', tags: ['Claude', 'Claude Design', 'Gemini', 'Copilot', 'Agents', 'Spec-driven development'] },
+        { icon: '🧩', title: 'Design Systems', tags: ['Multi-brand token architecture', 'Components', 'Variants', 'Auto layout', 'Parity with code', 'Documentation', 'Handoff'] },
+        { icon: '🤖', title: 'AI Applied to Design', tags: ['Claude', 'Claude Code', 'Claude Design', 'Gemini', 'Copilot', 'Agents', 'Skills', 'Spec-driven development'] },
         { icon: '💻', title: 'Front-end', tags: ['HTML5', 'CSS3', 'SASS', 'JavaScript', 'React', 'Vue.js'] },
-        { icon: '🛠️', title: 'Tools', tags: ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'VS Code', 'Scrum'] },
+        { icon: '🛠️', title: 'Tools', tags: ['Figma', 'Illustrator', 'Photoshop', 'Claude Code', 'Microsoft Clarity', 'VS Code', 'Scrum', 'Agile methods'] },
       ],
     },
     education: {

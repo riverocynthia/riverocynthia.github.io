@@ -184,7 +184,7 @@ export function BackToTop() {
 /* Mate interactivo: cebar, tomar sorbos y se lava. Todo con botones reales y el estado anunciado en texto. */
 const MATE_SIPS = 4
 
-function MateIllustration({ level, slurp, slurpText }) {
+function MateIllustration({ level, slurp, slurpText, idSuffix = '' }) {
   /* El agua sube de 0 a 4 sorbos; el vapor aparece mientras haya agua. */
   const lift = (1 - level / MATE_SIPS) * 74
   return (
@@ -192,7 +192,7 @@ function MateIllustration({ level, slurp, slurpText }) {
       <span className={`mate-slurp${slurp ? ' is-on' : ''}`}>{slurpText}</span>
       <svg viewBox="0 0 160 176" focusable="false">
         <defs>
-          <clipPath id="mate-inside"><path d="M42 72C32 100 38 140 80 150C122 140 128 100 118 72z" /></clipPath>
+          <clipPath id={`mate-inside${idSuffix}`}><path d="M42 72C32 100 38 140 80 150C122 140 128 100 118 72z" /></clipPath>
         </defs>
         <g className={`mate-steam${level > 0 ? ' is-on' : ''}`} fill="none" strokeLinecap="round" strokeWidth="3">
           <path d="M60 52c-6-8 6-12 0-22" />
@@ -201,7 +201,7 @@ function MateIllustration({ level, slurp, slurpText }) {
         </g>
         <path d="M32 66C14 100 22 152 80 164C138 152 146 100 128 66z" fill="var(--orange-700)" stroke="var(--orange-900)" strokeWidth="3" strokeLinejoin="round" />
         <path d="M42 72C32 100 38 140 80 150C122 140 128 100 118 72z" fill="var(--orange-950)" />
-        <g clipPath="url(#mate-inside)">
+        <g clipPath={`url(#mate-inside${idSuffix})`}>
           <rect className="mate-water" x="20" y="68" width="120" height="90" fill="var(--green-700)" style={{ transform: `translateY(${lift}px)` }} />
         </g>
         <ellipse cx="80" cy="66" rx="50" ry="10" fill="none" stroke="var(--orange-900)" strokeWidth="3" />
@@ -224,8 +224,8 @@ function MateIllustration({ level, slurp, slurpText }) {
   )
 }
 
-function MateCorner({ t }) {
-  const m = t.mate
+/* Estado del mate, compartido entre el bloque del pie y el mate flotante. */
+function useMate() {
   const [level, setLevel] = useState(0)
   const [last, setLast] = useState('empty')
   const [slurp, setSlurp] = useState(false)
@@ -250,6 +250,13 @@ function MateCorner({ t }) {
     timer.current = setTimeout(() => setSlurp(false), 1100)
   }
 
+  return { level, last, slurp, pour, sip }
+}
+
+function MateCorner({ t, mate }) {
+  const m = t.mate
+  const { level, last, slurp, pour, sip } = mate
+
   return (
     <div className="footer-mate-block">
       <div className="footer-mate-intro">
@@ -270,9 +277,43 @@ function MateCorner({ t }) {
   )
 }
 
+/* Mate flotante: acompaña el scroll en un botón real (ceba si está vacío, toma un sorbo si tiene agua).
+   Al llegar al pie se oculta, porque ahí aparece el mate grande con sus botones. El estado anuncia
+   por el role="status" del pie, así que el botón solo cambia su nombre accesible. */
+function FloatingMate({ t, mate }) {
+  const m = t.mate
+  const { level, slurp, pour, sip } = mate
+  const [atFooter, setAtFooter] = useState(false)
+
+  useEffect(() => {
+    const footer = document.querySelector('footer.footer')
+    if (!footer || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([entry]) => setAtFooter(entry.isIntersecting))
+    io.observe(footer)
+    return () => io.disconnect()
+  }, [])
+
+  const label = level > 0 ? m.sip : m.pour
+
+  return (
+    <button
+      type="button"
+      className="mate-float"
+      data-visible={!atFooter}
+      onClick={level > 0 ? sip : pour}
+      aria-label={label}
+      tabIndex={atFooter ? -1 : 0}
+    >
+      <MateIllustration level={level} slurp={slurp} slurpText={m.slurp} idSuffix="-float" />
+      <span className="mate-float-tip" aria-hidden="true">{label}</span>
+    </button>
+  )
+}
+
 export function Footer() {
   const { lang, setLang } = useLang()
   const t = ui[lang]
+  const mate = useMate()
   const otherLang = lang === 'es' ? 'en' : 'es'
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const themeLabel = dark ? t.footerThemeToLight : t.footerThemeToDark
@@ -291,9 +332,10 @@ export function Footer() {
   return (
     <>
       <BackToTop />
+      <FloatingMate t={t} mate={mate} />
       <footer className="footer">
         <div className="container footer-grid">
-          <MateCorner t={t} />
+          <MateCorner t={t} mate={mate} />
           <div className="footer-data">
             <label className="footer-theme">
               <span aria-hidden="true" lang={otherLang}>{t.langLabel}</span>

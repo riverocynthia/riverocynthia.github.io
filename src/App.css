@@ -1043,3 +1043,56 @@
 @media (max-width: 1320px) {
   .hero-code { display: none; }
 }
+
+/* Mate flotante: acompaña el scroll abajo a la izquierda y se oculta al llegar al pie */
+.mate-float {
+  position: fixed;
+  left: var(--space-12);
+  bottom: var(--space-12);
+  z-index: 80;
+  display: block;
+  width: 92px;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  background: var(--color-surface);
+  border: var(--stroke-thin) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard), visibility var(--duration-base);
+}
+.mate-float[data-visible="false"] { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
+.mate-float .mate-scene { width: 100%; }
+.mate-float .mate-slurp {
+  top: -42px;
+  left: 0;
+  transform: translate(0, 8px);
+}
+.mate-float .mate-slurp.is-on { transform: translate(0, -4px); }
+.mate-float-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--space-2));
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-text-primary);
+  color: var(--color-bg-page);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--easing-standard), visibility var(--duration-base);
+}
+.mate-float:hover .mate-float-tip,
+.mate-float:focus-visible .mate-float-tip { opacity: 1; visibility: visible; }
+/* Mientras suena el sorbo, el globo ocupa ese lugar */
+.mate-float:has(.mate-slurp.is-on) .mate-float-tip { opacity: 0; visibility: hidden; }
+.mate-float:hover { transform: translateY(-2px); }
+@media (max-width: 768px) {
+  .mate-float { left: var(--space-4); bottom: var(--space-4); width: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mate-float, .mate-float-tip { transition: none; }
+  .mate-float:hover { transform: none; }
+}
